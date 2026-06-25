@@ -59,6 +59,179 @@ Before launching searches, decompose the research question into 5-10 independent
 6. **Statistical/data sources** - Quantitative evidence, metrics, benchmarks
 7. **Industry analysis** - Commercial applications, market trends
 8. **Critical analysis/limitations** - Known problems, failure modes, edge cases
+9. **Authoritative institutional sources (MANDATORY)** - See section below
+10. **YouTube & podcasts (MANDATORY)** - See section below
+
+### Authoritative Source Targeting (MANDATORY — Run in Every Research Session)
+
+**Always run a dedicated search batch targeting gold-tier sources.** These must be searched explicitly, not just found incidentally.
+
+**Priority source domains (search by site: operator or named queries):**
+
+| Category | Sources to Target |
+|---|---|
+| Strategy consulting | McKinsey Global Institute, BCG Henderson Institute, Bain & Company, Deloitte Insights, PwC Research |
+| Investment banks | Morgan Stanley Research, JP Morgan, Goldman Sachs, BlackRock Investment Institute |
+| VC & startup data | Y Combinator (essays, Hacker News, batch data), a16z (reports, Future), Sequoia, Pitchbook, CB Insights |
+| Big tech research | Google Research, Google/Alphabet blog, DeepMind, Microsoft Research, Meta AI, OpenAI blog, Anthropic |
+| Market intelligence | Gartner, Forrester, IDC, Statista, Grand View Research, MarketsandMarkets |
+| Academic / cohort | arXiv, SSRN, PubMed, IEEE, ACM, Harvard Business Review, MIT Sloan Review |
+| Economy / macro | World Bank, IMF, OECD, World Economic Forum, BLS, US Census |
+| Surveys & cohorts | Nielsen, Pew Research, Edelman, Stack Overflow Developer Survey, State of * reports |
+
+**Mandatory search queries to always run (adapt topic):**
+
+```
+site:mckinsey.com [topic]
+site:bcg.com [topic]
+site:bain.com [topic]
+site:hbr.org [topic]
+site:a16z.com [topic]
+site:ycombinator.com [topic]
+site:morganstanley.com [topic] research
+site:gartner.com [topic]
+site:statista.com [topic]
+[topic] survey report 2024 OR 2025 filetype:pdf
+[topic] "market size" OR "market report" site:grandviewresearch.com OR site:marketsandmarkets.com
+```
+
+**Evidence from gold-tier sources takes priority:**
+- A single McKinsey/BCG/Morgan Stanley data point outweighs 5 blog posts
+- Always quote directly with full attribution: "According to McKinsey Global Institute (2025)..."
+- If a gold-tier source contradicts a non-authoritative source, trust the gold-tier source and note the discrepancy
+
+### Solopreneur & Bootstrapped Business Sources (MANDATORY for business/startup topics)
+
+When the research topic involves startups, SaaS, indie businesses, creator economy, or solopreneurship — **directly fetch these sources using WebFetch** (not just WebSearch). They contain verified revenue data and real-world operator experience unavailable in consulting reports.
+
+> ⚠️ **CRITICAL DISTINCTION — read before proceeding:**
+> - `WebSearch` = asks Google to find pages *about* a topic → returns titles + excerpts only
+> - `WebFetch(url)` = reads the actual content *from* a URL → returns full case study data
+>
+> For the sources below, **always use WebFetch on the specific category URLs listed**. Using only WebSearch will miss 80%+ of the available data.
+
+**Revenue & Case Study Sources — use WebFetch on these exact URLs:**
+
+| Source | WebFetch URL(s) to call | What it provides |
+|---|---|---|
+| Starter Story | `https://www.starterstory.com/ideas/saas-company/success-stories` · `https://www.starterstory.com/ideas/mobile-app/success-stories` · `https://www.starterstory.com/ideas/tiktoker/success-stories` | 4000+ founder interviews with revenue, channels, costs |
+| Indie Hackers | `https://www.indiehackers.com/stories` · `https://www.indiehackers.com/post/starting-up/11-solo-indie-hackers-making-1m-in-annual-revenue` | Community interviews + public MRR milestones |
+| GetLatka | `https://getlatka.com/companies` (search by topic) | Database of 7000+ SaaS companies with revenue, churn, ARR |
+| Market Clarity | `https://mktclarity.com/blogs/news/indie-apps-top` · `https://mktclarity.com/blogs/news/indie-saas-top` | Ranked lists of most profitable indie apps and SaaS |
+| Baremetrics Open Startups | `https://baremetrics.com/open-startups` | Live SaaS dashboards: MRR, churn, LTV |
+| Failory | `https://www.failory.com/startups` | Post-mortems of failed startups — anti-pattern library |
+| Acquire.com | `https://acquire.com/marketplace` | Micro-SaaS sale listings — real revenue multiples |
+| Superwall Blog | `https://superwall.com/blog` | Mobile app TikTok/Instagram viral growth case studies |
+| Social Growth Engineers | `https://www.socialgrowthengineers.com` | TikTok multi-account strategy case studies for apps |
+
+**Market Intelligence & Trends:**
+
+| Source | Domain | What it provides |
+|---|---|---|
+| Exploding Topics | explodingtopics.com | Trends 6-18 months before mainstream |
+| Trends.co / The Hustle | trends.co | Emerging niche breakdowns with market data |
+| Niche Pursuits | nichepursuits.com | SEO + niche online business case studies |
+| Lenny's Newsletter | lennysnewsletter.com | Growth, retention, PLG data from founder surveys |
+| Product Hunt | producthunt.com | Launch data + reviews — what resonates with early adopters |
+| AppSumo | appsumo.com | Lifetime deal marketplace — first-500-customers channel + competitor reviews |
+| G2 / Capterra | g2.com, capterra.com | User reviews on competitors — best JTBD pain source |
+| SaaStr | saastr.com | SaaS benchmarks, ARR metrics, GTM playbooks |
+| Stripe Atlas Guides | stripe.com/atlas/guides | Pricing, company structure, legal for founders |
+| FirstPageSage | firstpagesage.com | CAC and conversion rate benchmarks by channel |
+
+**Key Founder Voices (search their content explicitly):**
+
+- Paul Graham Essays: `site:paulgraham.com [topic]`
+- Patrick McKenzie (patio11): `site:kalzumeus.com [topic]` or `patio11 [topic]`
+- Nathan Barry / ConvertKit: `site:kit.com [topic]`
+- Pieter Levels: `site:levels.io [topic]`
+- Arvid Kahl: `site:thebootstrappedfounder.com [topic]`
+- Justin Jackson: `site:justinjackson.ca [topic]` or `transistor.fm [topic]`
+
+**Reddit Communities (MANDATORY — best source for unfiltered customer pain):**
+
+Search Reddit for qualitative customer research. Use `site:reddit.com [topic]` or search within specific subreddits:
+
+| Subreddit | Members | Best for |
+|---|---|---|
+| r/SaaS | 200K+ | SaaS product pain, tool comparisons, pricing feedback |
+| r/startups | 1.5M+ | Founder challenges, early-stage validation |
+| r/indiehackers | 80K+ | Bootstrapped product discussions, revenue milestones |
+| r/Entrepreneur | 3M+ | Broad market pain, business ideas, tool requests |
+| r/smallbusiness | 1M+ | SMB pain points, software buying decisions |
+| r/SideProject | 210K+ | Launch feedback, early adopters, MVP validation |
+| r/marketing | 800K+ | Marketing channel effectiveness, tool reviews |
+| r/SEO | 500K+ | SEO tool reviews, strategy discussions |
+| r/content_marketing | 100K+ | Content strategy, tool comparisons |
+
+**Mandatory Reddit search pattern:**
+```
+site:reddit.com/r/SaaS [topic] OR site:reddit.com/r/startups [topic]
+site:reddit.com [topic] "looking for" OR "anyone know" OR "recommend"
+site:reddit.com [topic] pain OR problem OR frustrated OR "wish there was"
+```
+
+### YouTube & Podcasts (MANDATORY — Run in Every Research Session)
+
+Video and audio content often contains insights, interviews, and discussions unavailable in written form. Always search these sources explicitly.
+
+**YouTube search queries (MANDATORY):**
+```
+site:youtube.com [topic] interview OR talk OR keynote OR breakdown
+site:youtube.com [topic] podcast OR discussion OR deep dive
+site:youtube.com [topic] explained OR tutorial OR analysis 2024 OR 2025
+[topic] youtube.com/watch transcript OR summary
+```
+
+**Key YouTube channels to check by topic:**
+- Business/startup: Y Combinator, a16z, Indie Hackers, MicroConf, Lenny's Podcast
+- Tech/AI: Google DeepMind, Lex Fridman, Andrej Karpathy, Two Minute Papers
+- Finance/investing: Sequoia Capital, First Round Capital, All-In Podcast
+- General: TED, Stanford GSB, MIT OpenCourseWare
+
+**Podcast search queries (MANDATORY):**
+```
+[topic] podcast episode transcript site:open.spotify.com OR site:podcasts.apple.com
+[topic] podcast "this week" OR "interview" OR "founder story"
+[topic] site:listennotes.com
+```
+
+**What to extract from YouTube/podcasts:**
+- Founder interviews with specific revenue, growth, or technical details
+- Expert opinions and predictions not found in written sources
+- Case study breakdowns and post-mortems
+- Debates between opposing viewpoints
+
+**Citation format for video/audio sources:**
+```
+[N] Speaker Name (Year). "Episode/Video Title". Channel/Podcast Name. URL (timestamp if relevant)
+```
+
+### Pre-Flight Checklist (run BEFORE parallel searches)
+
+For startup/indie/SaaS topics, **open these URLs with WebFetch first** (in the same parallel batch as your searches — not after):
+
+```
+# Apps & digital products topic:
+WebFetch("https://www.starterstory.com/ideas/mobile-app/success-stories")
+WebFetch("https://www.starterstory.com/ideas/saas-company/success-stories")
+WebFetch("https://mktclarity.com/blogs/news/indie-apps-top")
+WebFetch("https://superwall.com/blog")
+
+# Social media / TikTok / creator economy topic:
+WebFetch("https://www.starterstory.com/ideas/tiktoker/success-stories")
+WebFetch("https://www.socialgrowthengineers.com")
+WebFetch("https://www.indiehackers.com/stories")
+
+# SaaS / bootstrapped topic:
+WebFetch("https://mktclarity.com/blogs/news/indie-saas-top")
+WebFetch("https://baremetrics.com/open-startups")
+WebFetch("https://www.indiehackers.com/post/starting-up/11-solo-indie-hackers-making-1m-in-annual-revenue")
+```
+
+> ✅ These WebFetch calls should run **in the same parallel message** as your WebSearch queries — they are not sequential, they are concurrent. Missing them means missing primary source data.
+
+---
 
 ### Parallel Execution Protocol
 
@@ -153,11 +326,15 @@ As results arrive:
 
 **Adaptive completion based on quality threshold:**
 
-**Quality gate:** Proceed to Phase 4 when FIRST threshold reached:
-- **Quick mode:** 10+ sources with avg credibility >60/100 OR 2 minutes elapsed
-- **Standard mode:** 15+ sources with avg credibility >60/100 OR 5 minutes elapsed
-- **Deep mode:** 25+ sources with avg credibility >70/100 OR 10 minutes elapsed
-- **UltraDeep mode:** 30+ sources with avg credibility >75/100 OR 15 minutes elapsed
+**Quality gate:** Proceed to Phase 4 when BOTH conditions met:
+- **Quick mode:** 20+ sources with avg credibility >60/100 AND 2+ gold-tier sources
+- **Standard mode:** 30+ sources with avg credibility >65/100 AND 4+ gold-tier sources
+- **Deep mode:** 40+ sources with avg credibility >70/100 AND 6+ gold-tier sources
+- **UltraDeep mode:** 50+ sources with avg credibility >75/100 AND 10+ gold-tier sources
+
+**If below target:** Continue additional search rounds — more sources is always better. If exhausted all search angles and still below target, report actual count as "found only XX+ sources".
+
+**If gold-tier minimum not reached after initial searches:** Run mandatory `site:` searches (see Authoritative Source Targeting section above) before advancing to Phase 4.
 
 **Continue background searches:**
 - If threshold reached early, continue remaining parallel searches in background
@@ -167,10 +344,11 @@ As results arrive:
 ### Quality Standards
 
 **Source diversity requirements:**
-- Minimum 3 source types (academic, industry, news, technical docs)
+- Minimum 4 source types (academic, industry, news, technical docs, **YouTube/podcasts**)
 - Temporal diversity (mix of recent 12-18 months + foundational older sources)
 - Perspective diversity (proponents + critics + neutral analysis)
 - Geographic diversity (not just US sources)
+- Media diversity: written articles + video/audio content mandatory
 
 **Credibility tracking:**
 - Score each source 0-100 using source_evaluator.py

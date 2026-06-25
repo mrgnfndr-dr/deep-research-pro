@@ -1,5 +1,5 @@
 ---
-name: deep-research
+name: deep-research-pro
 description: Use when the user needs multi-source research with citation tracking, evidence persistence, and structured report generation. Triggers on "deep research", "comprehensive analysis", "research report", "compare X vs Y", "analyze trends", or "state of the art". Not for simple lookups, debugging, or questions answerable with 1-2 searches.
 ---
 
@@ -93,7 +93,8 @@ Mode Selection
 - PDF (professional print, auto-opened)
 
 **Quality standards:**
-- 10+ sources, 3+ per major claim (cluster-independent, not just count)
+- 30-50+ sources (more is better); if fewer found, report as "found only XX+ sources" — never silently default to a low count
+- 3+ per major claim (cluster-independent, not just count)
 - All factual claims cited immediately [N] with evidence backing in `evidence.jsonl`
 - Claim-support verification mandatory: no unsupported factual claims pass delivery
 - No placeholders, no fabricated citations

@@ -317,7 +317,7 @@ def main():
         print(f"Error: File {md_file} not found")
         sys.exit(1)
 
-    markdown_text = md_file.read_text()
+    markdown_text = md_file.read_text(encoding='utf-8')
     content_html, bib_html = convert_markdown_to_html(markdown_text)
 
     print("=== CONTENT HTML ===")

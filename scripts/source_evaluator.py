@@ -27,23 +27,59 @@ class SourceEvaluator:
     """Evaluates source credibility and quality"""
 
     # Domain reputation tiers
-    HIGH_AUTHORITY_DOMAINS = {
-        # Academic & Research
-        'arxiv.org', 'nature.com', 'science.org', 'cell.com', 'nejm.org',
-        'thelancet.com', 'springer.com', 'sciencedirect.com', 'plos.org',
-        'ieee.org', 'acm.org', 'pubmed.ncbi.nlm.nih.gov',
+
+    # Tier 0: Gold — primary authoritative sources (score 95)
+    GOLD_AUTHORITY_DOMAINS = {
+        # Strategy & Management Consulting
+        'mckinsey.com', 'bain.com', 'bcg.com', 'deloitte.com',
+        'pwc.com', 'kpmg.com', 'accenture.com', 'oliverwyman.com',
+        'rolandberger.com', 'atkearney.com',
+
+        # Investment Banks & Financial Research
+        'morganstanley.com', 'jpmorgan.com', 'goldmansachs.com',
+        'blackrock.com', 'ubs.com', 'credit-suisse.com',
+        'gsam.com', 'jpmorganchase.com',
+
+        # Startup / VC Ecosystem
+        'ycombinator.com', 'a16z.com', 'sequoiacap.com',
+        'techstars.com', 'firstround.com', 'nfx.com',
+
+        # Google / Big Tech Research
+        'research.google', 'ai.google', 'deepmind.com',
+        'research.microsoft.com', 'ai.facebook.com', 'research.facebook.com',
+        'openai.com', 'anthropic.com', 'labs.google',
+
+        # Market Research & Industry Intelligence
+        'gartner.com', 'forrester.com', 'idc.com', 'statista.com',
+        'grandviewresearch.com', 'marketsandmarkets.com', 'mordorintelligence.com',
+        'pitchbook.com', 'crunchbase.com', 'cbinsights.com',
 
         # Government & International Organizations
         'nih.gov', 'cdc.gov', 'who.int', 'fda.gov', 'nasa.gov',
-        'gov.uk', 'europa.eu', 'un.org',
+        'worldbank.org', 'imf.org', 'oecd.org', 'weforum.org',
+        'gov.uk', 'europa.eu', 'un.org', 'bls.gov', 'census.gov',
 
+        # Academic & Peer-Reviewed
+        'arxiv.org', 'nature.com', 'science.org', 'cell.com', 'nejm.org',
+        'thelancet.com', 'springer.com', 'sciencedirect.com', 'plos.org',
+        'ieee.org', 'acm.org', 'pubmed.ncbi.nlm.nih.gov', 'ssrn.com',
+        'hbr.org', 'sloanreview.mit.edu',
+
+        # Solopreneur / Bootstrapped / Indie — verified revenue data
+        'starterstory.com', 'indiehackers.com', 'getlatka.com',
+        'trustmrr.com', 'baremetrics.com', 'failory.com',
+        'acquire.com', 'microacquire.com', 'chartmogul.com',
+        'thebootstrappedfounder.com', 'levels.io',
+    }
+
+    HIGH_AUTHORITY_DOMAINS = {
         # Established Tech Documentation
         'docs.python.org', 'developer.mozilla.org', 'docs.microsoft.com',
         'cloud.google.com', 'aws.amazon.com', 'kubernetes.io',
 
         # Reputable News (Fact-check verified)
         'reuters.com', 'apnews.com', 'bbc.com', 'economist.com',
-        'nature.com/news', 'scientificamerican.com'
+        'scientificamerican.com', 'ft.com', 'wsj.com', 'bloomberg.com',
     }
 
     MODERATE_AUTHORITY_DOMAINS = {
@@ -52,13 +88,14 @@ class SourceEvaluator:
         'zdnet.com', 'cnet.com',
 
         # Industry Publications
-        'forbes.com', 'bloomberg.com', 'wsj.com', 'ft.com',
+        'forbes.com', 'businessinsider.com', 'venturebeat.com',
 
         # Educational
         'wikipedia.org', 'britannica.com', 'khanacademy.org',
 
         # Tech Blogs (established)
-        'medium.com', 'dev.to', 'stackoverflow.com', 'github.com'
+        'medium.com', 'dev.to', 'stackoverflow.com', 'github.com',
+        'substack.com',
     }
 
     LOW_AUTHORITY_INDICATORS = [
@@ -122,15 +159,18 @@ class SourceEvaluator:
 
     def _evaluate_domain_authority(self, domain: str) -> float:
         """Evaluate domain authority (0-100)"""
-        if domain in self.HIGH_AUTHORITY_DOMAINS:
-            return 90.0
+        # Check gold tier first (includes consulting, banks, VC, big tech research)
+        if domain in self.GOLD_AUTHORITY_DOMAINS or any(domain.endswith('.' + d) or domain == d for d in self.GOLD_AUTHORITY_DOMAINS):
+            return 95.0
+        elif domain in self.HIGH_AUTHORITY_DOMAINS:
+            return 85.0
         elif domain in self.MODERATE_AUTHORITY_DOMAINS:
-            return 70.0
+            return 65.0
         elif any(indicator in domain for indicator in self.LOW_AUTHORITY_INDICATORS):
-            return 40.0
+            return 35.0
         else:
             # Unknown domain - moderate skepticism
-            return 55.0
+            return 50.0
 
     def _evaluate_recency(self, publication_date: Optional[str]) -> float:
         """Evaluate information recency (0-100)"""

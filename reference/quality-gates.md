@@ -28,7 +28,7 @@ python scripts/validate_report.py --report [path]
 4. Bibliography matches citations
 5. No placeholder text (TBD, TODO)
 6. Word count reasonable (500-10000)
-7. Minimum 10 sources
+7. Minimum 30 sources (target 30-50+; if fewer found, report as "found only XX+ sources")
 8. No broken internal links
 
 **Failure handling:**
@@ -156,7 +156,7 @@ Before considering section complete:
 ## Report Quality Standards
 
 **Every report must have:**
-- 10+ sources (document if fewer)
+- 30-50+ sources (more is better); if fewer found, report as "found only XX+ sources" — never silently use a low count
 - 3+ sources per major claim
 - Executive summary 200-400 words
 - Full citations with URLs
@@ -164,6 +164,30 @@ Before considering section complete:
 - Limitations section
 - Methodology documented
 - No placeholders
+
+### Authoritative Source Requirements (HARD MINIMUM)
+
+| Mode | Min gold-tier sources | Gold-tier domains |
+|---|---|---|
+| Quick | 2+ | McKinsey, BCG, Bain, Morgan Stanley, JP Morgan, Google Research, a16z, YC, Gartner, Statista, arXiv, HBR, Pew, OECD, World Bank |
+| Standard | 4+ | Same as above |
+| Deep | 6+ | Same as above |
+| UltraDeep | 10+ | Same as above |
+
+**Gold-tier source = any domain from GOLD_AUTHORITY_DOMAINS in source_evaluator.py**
+
+**If minimum not met:** Run additional targeted searches (`site:mckinsey.com`, `site:a16z.com`, `site:statista.com`, etc.) before packaging the report. Document in Methodology Appendix which gold-tier sources were searched and why coverage was limited if still below minimum.
+
+### Solopreneur/Startup Topic Additional Requirements
+
+When the topic is a business, startup, SaaS product, or market analysis, also require:
+
+| Requirement | Minimum |
+|---|---|
+| Verified revenue case studies (Starter Story / Indie Hackers / GetLatka) | 2+ |
+| Reddit qualitative research (pain points, JTBD) | 3+ threads |
+| Market/trend data (Exploding Topics / Trends.co / Statista) | 1+ |
+| Competitor user reviews (G2 / Capterra / Product Hunt) | 2+ |
 
 **Priority:** Thoroughness over speed. Quality > speed.
 
@@ -177,7 +201,8 @@ Before considering section complete:
 - User interrupts/changes scope
 
 **Graceful degradation:**
-- 5-10 sources: Note in limitations, extra verification
+- <30 sources: Report as "found only XX+ sources" in limitations, note search gaps, add extra verification
+- 5-15 sources: Note as significant limitation, exhaustive search required before delivery
 - Time constraint: Package partial, document gaps
 - High-priority critique: Address immediately
 
